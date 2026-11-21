@@ -801,33 +801,33 @@
 
                 <!-- Contact Form -->
                 <div>
-                    <form id="contact-form" class="rounded-2xl p-8 space-y-5"
+                    <form id="contact-form" class="rounded-2xl p-8 space-y-5" onsubmit="send_mail(event)"
                         style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-widest text-slate-400 mb-2"
                                 data-t="form_name">Nama</label>
-                            <input type="text" data-ph="form_ph_name" placeholder="Nama lengkap Anda" required
+                            <input type="text" id="name" name="name" data-ph="form_ph_name" placeholder="Nama lengkap Anda" required
                                 class="contact-input w-full px-4 py-3 text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-widest text-slate-400 mb-2"
                                 data-t="form_email">Email</label>
-                            <input type="email" data-ph="form_ph_email" placeholder="email@contoh.com" required
+                            <input type="email" id="email" name="email" data-ph="form_ph_email" placeholder="email@contoh.com" required
                                 class="contact-input w-full px-4 py-3 text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-widest text-slate-400 mb-2"
                                 data-t="form_subject">Subjek</label>
-                            <input type="text" data-ph="form_ph_subject" placeholder="Topik pesan Anda"
+                            <input type="text" id="subject" name="subject" data-ph="form_ph_subject" placeholder="Topik pesan Anda" required
                                 class="contact-input w-full px-4 py-3 text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-widest text-slate-400 mb-2"
                                 data-t="form_message">Pesan</label>
-                            <textarea rows="4" data-ph="form_ph_message" placeholder="Tulis pesan Anda di sini..."
+                            <textarea id="message" name="message" rows="4" data-ph="form_ph_message" placeholder="Tulis pesan Anda di sini..."
                                 required class="contact-input w-full px-4 py-3 text-sm resize-none"></textarea>
                         </div>
-                        <button type="submit"
+                        <button type="submit" id="contact-submit"
                             class="w-full btn-grad py-4 rounded-xl font-bold btn-anim flex items-center justify-center gap-2">
                             <i class="fas fa-paper-plane"></i> <span data-t="form_send">Kirim Pesan</span>
                         </button>

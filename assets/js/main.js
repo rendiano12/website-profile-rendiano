@@ -985,20 +985,77 @@ document.addEventListener('DOMContentLoaded', () => {
     const savedLang = localStorage.getItem('selectedLang') || 'id';
     changeLang(savedLang);
 
-    const form = document.getElementById('contact-form');
-    if (form) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const btn = form.querySelector('button[type="submit"]');
-            btn.innerHTML = `<i class="fas fa-check"></i> ${getT('form_sent')}`;
-            btn.style.background = 'linear-gradient(135deg,#10b981,#06b6d4)';
-            btn.disabled = true;
-            setTimeout(() => {
-                btn.innerHTML = `<i class="fas fa-paper-plane"></i> <span data-t="form_send">${getT('form_send')}</span>`;
-                btn.style.background = '';
-                btn.disabled = false;
-                form.reset();
-            }, 3000);
-        });
-    }
 });
+// =============================================
+//  CONTACT FORM - send_mail()
+// =============================================
+function send_mail(event) {
+    if (event && typeof event.preventDefault === 'function') {
+        event.preventDefault();
+    }
+
+    const form = document.getElementById('contact-form');
+    const name = (document.getElementById('name') || {}).value || '';
+    const email = (document.getElementById('email') || {}).value || '';
+    const subject = (document.getElementById('subject') || {}).value || '';
+    const message = (document.getElementById('message') || {}).value || '';
+
+    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+        alert('Semua kolom wajib diisi.');
+        return false;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+        alert('Format email tidak valid.');
+        return false;
+    }
+
+    const btn = document.getElementById('contact-submit');
+    const originalHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Mengirim...</span>';
+    }
+
+    fetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            nama: name.trim(),
+            email: email.trim(),
+            subjek: subject.trim(),
+            pesan: message.trim()
+        })
+    })
+    .then(function (res) {
+        return res.text().then(function (text) {
+            let data = null;
+            try { data = text ? JSON.parse(text) : null; } catch (e) { data = { success: res.ok, message: text }; }
+            if (!res.ok || !data || data.success === false) {
+                const msg = (data && data.message) || ('HTTP ' + res.status);
+                const err = new Error(msg);
+                err.status = res.status;
+                err.detail = data;
+                throw err;
+            }
+            return data;
+        });
+    })
+    .then(function () {
+        alert('Pesan Anda berhasil terkirim! Terima kasih telah menghubungi.');
+        if (form) form.reset();
+    })
+    .catch(function (err) {
+        console.error('Send error:', err);
+        const msg = (err && err.message) ? err.message : 'Gagal mengirim pesan. Silakan coba lagi.';
+        alert('Gagal mengirim pesan: ' + msg);
+    })
+    .finally(function () {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
+    });
+
+    return false;
+}
