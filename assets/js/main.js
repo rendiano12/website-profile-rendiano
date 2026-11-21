@@ -989,6 +989,17 @@ document.addEventListener('DOMContentLoaded', () => {
 // =============================================
 //  CONTACT FORM - send_mail()
 // =============================================
+function portfolioAlert(icon, title, text) {
+    return Swal.fire({
+        icon: icon,
+        title: title,
+        text: text,
+        background: '#0f172a',
+        color: '#e2e8f0',
+        confirmButtonColor: '#6366f1',
+        customClass: { popup: 'rounded-2xl' }
+    });
+}
 function send_mail(event) {
     if (event && typeof event.preventDefault === 'function') {
         event.preventDefault();
@@ -1001,12 +1012,12 @@ function send_mail(event) {
     const message = (document.getElementById('message') || {}).value || '';
 
     if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
-        alert('Semua kolom wajib diisi.');
+        portfolioAlert('warning', 'Perhatian!', 'Mohon lengkapi seluruh input sebelum mengirim pesan.');
         return false;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
-        alert('Format email tidak valid.');
+        portfolioAlert('warning', 'Perhatian!', 'Format email tidak valid.');
         return false;
     }
 
@@ -1042,13 +1053,13 @@ function send_mail(event) {
         });
     })
     .then(function () {
-        alert('Pesan Anda berhasil terkirim! Terima kasih telah menghubungi.');
+        portfolioAlert('success', 'Berhasil!', 'Pesan Anda berhasil terkirim. Terima kasih telah menghubungi saya.');
         if (form) form.reset();
     })
     .catch(function (err) {
         console.error('Send error:', err);
         const msg = (err && err.message) ? err.message : 'Gagal mengirim pesan. Silakan coba lagi.';
-        alert('Gagal mengirim pesan: ' + msg);
+        portfolioAlert('error', 'Gagal!', 'Pesan Anda belum berhasil dikirim. ' + msg);
     })
     .finally(function () {
         if (btn) {
@@ -1059,3 +1070,4 @@ function send_mail(event) {
 
     return false;
 }
+
